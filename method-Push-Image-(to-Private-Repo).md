@@ -1,3 +1,5 @@
+There's a method I think we should remove from the plugin. Please see if you agree.
+
 Typical docker use case:
 
 * docker build - make a new docker image from code/jar file
