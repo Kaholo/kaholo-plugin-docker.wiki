@@ -10,7 +10,7 @@ The tag is what determines where the image belongs. If it is tagged with a URL:p
 
 Confusing terminology around docker:
 
-* docker repo - could refer to the repository URL:port, e.g. Docker Hub (docker.io), or the name of the repo, e.g. (kaholoio/kaholo-agent), or BOTH
+* docker repo - could refer to the repository URL:port, e.g. Docker Hub (docker.io:443), or the name of the repo, e.g. (kaholoio/kaholo-agent), or BOTH
 * docker tag - could refer to just the actual tag, e.g. `latest`, or the full URL:port/repo:tag, e.g. `myrepo.nova-ten.com:8088/hashstrings-0.0.3:latest`
 
 The URL included in the tag is meant to determine which repo a docker image gets pulled from or pushed to, but in our plugin we parameterize that, which makes it confusing. For example if I tag an image "myrepo.nova-ten.com:8088/whatever" and then try to push it to "docker.io"... does that image get pushed to myrepo? or to docker.io? What happens in the plugin is a concatenation and failure - if you specify repo as a parameter, it is not expected that the tag will also include the repo - so you end up with something like "docker.io/myrepo.nova-ten.com:8088/whatever", which is unintelligible to docker.
