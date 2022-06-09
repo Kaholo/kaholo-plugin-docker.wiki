@@ -6,6 +6,8 @@ Typical docker use case:
 * docker tag - tag the image if not already named during docker build, optionally including repo URL, repo port, repo name, and tag
 * docker push - push that image to a repo
 
+The tag is what determines where the image belongs. If it is tagged with a URL:port it goes there, otherwise to Docker Hub by default. When you push, you don't specify URL or port independently of the tagging. You just give it the string that matches the image you want to push, the same string you used when you tagged the image. If that string contains a URL and port, that's where the image will go. If not, Docker Hub by default.
+
 Confusing terminology around docker:
 
 * docker repo - could refer to the repository URL:port, e.g. Docker Hub (docker.io), or the name of the repo, e.g. (kaholoio/kaholo-agent), or BOTH
