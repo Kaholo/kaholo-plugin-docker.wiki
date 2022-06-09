@@ -1,11 +1,28 @@
 Typical docker use case:
 
 * docker build - make a new docker image from code/jar file
-* docker tag - name the image if not already named during docker build, optionally including repo URL, repo port, repo name, and tag
+* docker tag - tag the image if not already named during docker build, optionally including repo URL, repo port, repo name, and tag
 * docker push - push that image to a repo
 
 Confusing terminology around docker:
 
 * docker repo - could refer to the repository, e.g. Docker Hub (docker.io), or the name of the repo (kaholoio/kaholo-agent)
-* docker tag - could refer to just the tag, e.g. `latest`, or the full URL:port/repo:tag, e.g. `myrepo.nova-ten.com:8088/hashstrings-0.0.3:latest`
+* docker tag - could refer to just the actual tag, e.g. `latest`, or the full URL:port/repo:tag, e.g. `myrepo.nova-ten.com:8088/hashstrings-0.0.3:latest`
 
+The URL included in the tag is meant to determine which repo a docker image gets pulled from or pushed to, but in our plugin we parameterize that, which makes it confusing. For example if I tag an image "myrepo.nova-ten.com:8088/whatever" and then push it but put parameter "docker.io" in as the parameter... does that image get pushed to myrepo? or to docker.io? What happens in the plugin is a concatenation and failure - if you specify repo as a parameter, it is not expected that the tag will also include the repo - so you end up with something like "docker.io/myrepo.nova-ten.com:8088/whatever", which is nonsense.
+
+To add to this confusion what docker would call the "repository", we call as a parameter "Image Name". For example kaholoio/kaholo-agent. If you look on docker hub (https://hub.docker.com/u/kaholoio) this is clearly referred to as one of four repositories. 
+
+# The question at hand
+There is a method originally named "Push Image", currently named "Push Image to Private Repo", and the question is "Should this method exist?"
+
+The method does three things in a single action:
+* pulls from docker.io
+* retags
+* pushes to another repo
+
+I suspect this method was created as a convenience or a customer request, because the use case was just this - pull from docker hub, retag, and push to other repo. However, I don't understand why this specific 3-action pipeline should be consolidated into a single method but no other 3-action pipelines. The most obvious 3-action method that comes to my mind is docker build+tag+push as a single action. Personally I think both of these should be three actions in the pipeline, not a purpose-built 3-action method.
+
+Furthermore, if the method should exist, I propose it be renamed "Pull Image from Docker Hub, Retag, and Push to Private Repo". Any shorter name and it becomes ambiguous. As a 3-action pipeline this would be "Pull Image" followed by "Tag Image", followed by "Push Image", which is far more understandable.
+
+But mostly I think this method is too specific and has no reason to exist.
