@@ -15,7 +15,7 @@ The URL included in the tag is meant to determine which repo a docker image gets
 
 To add to this confusion what docker would call the "repository", we call as a parameter "Image Name". For example kaholoio/kaholo-agent. If you look on docker hub (https://hub.docker.com/u/kaholoio) this is clearly referred to as one of four repositories. 
 
-here's output from docker image ls that illustrates how docker sees things:
+here's output from `docker image ls` that illustrates how docker sees things:
 <pre>
 REPOSITORY                                                                                TAG                 IMAGE ID       CREATED         SIZE
 orchard-services.nova-ten.com:8088/hashstrings-0.0.5b                                     latest              2f867070f075   12 days ago     498MB
