@@ -11,9 +11,17 @@ Confusing terminology around docker:
 * docker repo - could refer to the repository, e.g. Docker Hub (docker.io), or the name of the repo, e.g. (kaholoio/kaholo-agent)
 * docker tag - could refer to just the actual tag, e.g. `latest`, or the full URL:port/repo:tag, e.g. `myrepo.nova-ten.com:8088/hashstrings-0.0.3:latest`
 
-The URL included in the tag is meant to determine which repo a docker image gets pulled from or pushed to, but in our plugin we parameterize that, which makes it confusing. For example if I tag an image "myrepo.nova-ten.com:8088/whatever" and then push it but put parameter "docker.io" in as the parameter... does that image get pushed to myrepo? or to docker.io? What happens in the plugin is a concatenation and failure - if you specify repo as a parameter, it is not expected that the tag will also include the repo - so you end up with something like "docker.io/myrepo.nova-ten.com:8088/whatever", which is nonsense.
+The URL included in the tag is meant to determine which repo a docker image gets pulled from or pushed to, but in our plugin we parameterize that, which makes it confusing. For example if I tag an image "myrepo.nova-ten.com:8088/whatever" and then try to push it to "docker.io"... does that image get pushed to myrepo? or to docker.io? What happens in the plugin is a concatenation and failure - if you specify repo as a parameter, it is not expected that the tag will also include the repo - so you end up with something like "docker.io/myrepo.nova-ten.com:8088/whatever", which is unintelligible to docker.
 
 To add to this confusion what docker would call the "repository", we call as a parameter "Image Name". For example kaholoio/kaholo-agent. If you look on docker hub (https://hub.docker.com/u/kaholoio) this is clearly referred to as one of four repositories. 
+
+here's output from docker image ls that illustrates how docker sees things:
+<pre>
+REPOSITORY                                                                                TAG                 IMAGE ID       CREATED         SIZE
+orchard-services.nova-ten.com:8088/hashstrings-0.0.5b                                     latest              2f867070f075   12 days ago     498MB
+alpine                                                                                    latest              e66264b98777   2 weeks ago     5.53MB
+kaholoio/kaholo-agent                                                                     2.1.5-cloud         8c3a8ed52e33   4 weeks ago     3.62GB
+</pre>
 
 # The question at hand
 There is a method originally named "Push Image", currently named "Push Image to Private Repo", and the question is "Should this method exist?"
