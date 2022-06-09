@@ -23,6 +23,6 @@ The method does three things in a single action:
 
 I suspect this method was created as a convenience or a customer request, because the use case was exactly that and doing it in a single action is convenient. However, I don't understand why this specific 3-action pipeline should be consolidated into a single method but not the many other potential 3-action pipelines. The most obvious 3-action method that comes to my mind is docker build+tag+push as a single action. Personally I think both of these should be three actions in the pipeline, not a purpose-built 3-action method.
 
-If this 3-action method should exist, I propose it be renamed "Pull Image from Docker Hub, Retag, and Push to Private Repo". Any shorter name and it becomes ambiguous what the method does. As a 3-action pipeline this would be "Pull Image" followed by "Tag Image", followed by "Push Image", which is far more understandable.
+If this 3-action method should exist, I propose it be renamed "Pull Image from Docker Hub, Retag, and Push to Private Repo". Any shorter name and it becomes ambiguous what the method does. As a 3-action pipeline this is a simple and straight-forward "Pull Image" followed by "Tag Image", followed by "Push Image", which is far easier to understand and configure. Also as a 3-action pipeline you may pull from anywhere, you are not restricted to an anonymous pull from Docker Hub.
 
 But mostly I think this method is too specific and has no reason to exist. What gives me pause is that it already exists... surely there was a good reason somebody did this?
